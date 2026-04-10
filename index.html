@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Gift for Bonaaa</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Libraries for Animations and Gallery -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --iphone-width: 100vw;
+      --iphone-height: 216.6vw; /* Based on iPhone 16 aspect ratio roughly 19.5:9 */
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #000; /* Black background for the intro */
+        color: #2c3e50;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .font-anime {
+        font-family: 'Mochiy Pop One', sans-serif;
+    }
+
+    .text-sakura {
+        color: #FFB7C5;
+    }
+
+    /* Intro Page Styling */
+    #intro-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #FFB7C5;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s ease;
+    }
+
+    /* Updated iPhone Frame - Flexible Height to prevent stretching */
+    .iphone-frame {
+        width: 80vw; /* Slightly narrower to fit comfortably */
+        max-width: 380px; 
+        border-radius: 35px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        border: 7px solid #1a1a1a; /* The phone bezel */
+        background: #000;
+        position: relative;
+        line-height: 0; /* Fixes tiny gaps at the bottom */
+    }
+
+    .iphone-frame img {
+        width: 100%;
+        height: auto; /* This keeps the original photo proportions! */
+        display: block;
+    }
+
+    /* Updated Reveal Button to look cleaner on pink */
+    .reveal-btn {
+        margin-top: 25px;
+        padding: 12px 35px;
+        background: white;
+        color: #FFB7C5;
+        border-radius: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        z-index: 101;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Main Content Styling (Initially Hidden) */
+    #main-content {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 1s ease;
+        background-color: #F0F8FF;
+    }
+
+    #main-content.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Falling Petals */
+    #sakura-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Video Container Styling */
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: 4px solid white;
+    }
+    .video-wrapper iframe, .video-wrapper video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Intro Page: The Lock Screen -->
+<div id="intro-page">
+    <div class="iphone-frame" data-aos="zoom-in" data-aos-duration="1200">
+        <img src="boni bday.jpeg" alt="Bonaaa Intro">
+    </div>
+    <button class="reveal-btn font-anime mt-8" onclick="revealContent()">Open Gift</button>
+</div>
+
+<div id="main-content">
+    <canvas id="sakura-canvas"></canvas>
+
+    <!-- Section 1: Hero Welcome -->
+    <header class="h-screen relative flex items-center justify-center text-white overflow-hidden">
+      <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-1]">
+        <source src="img/sa.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+      <div class="text-center z-10 p-4">
+        <h1 class="text-5xl md:text-7xl font-anime drop-shadow-lg" data-aos="fade-down">Happy Birthday, Bonaaa!</h1>
+        <p class="mt-4 text-xl font-semibold opacity-90" data-aos="fade-up">We are lucky to have you in our lives ❤️</p>
+      </div>
+    </header>
+
+    <main class="container mx-auto p-6 md:p-12 relative z-10">
+      <!-- Section 2: A Letter -->
+      <section class="my-16 md:my-24 max-w-3xl mx-auto text-center" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-anime text-sakura mb-8 drop-shadow-sm">A Letter For You</h2>
+        <div class="text-left text-lg leading-relaxed space-y-4 bg-white p-8 rounded-2xl shadow-lg border-t-8 border-sakura">
+          <p class="font-bold">Dear Alka,</p>
+          <p>You're not just a sister to me… you are my servant. Sorry 😂. But seriously, you’re my late-night conversation partner, my human diary, and someone I can always count on no matter what. You somehow manage to listen to all my nonsense, tolerate my weird jokes, and still not get angry, which honestly deserves an award on its own. Life just feels easier, lighter, and a lot more fun with you around.</p>
+          <p>People seldom make much effort for others’ birthdays beyond just wishing them, but I wanted to do something a little extra for you because you truly deserve it. I don’t say this enough (and I might be lying), but I’d choose you as my sister every single time. Thank you for all the laughs, the support, and for being such an important part of my life. Happy Birthday ❤️</p>
+          <p class="text-right mt-8 italic">Regards,<br>Rishi Walecha <br>King of the Andals, the Rhoynar, and the First Men,<br>Lord of the Seven Kingdoms,<br>and Protector of the Realm</p>
+        </div>
+      </section>
+
+      <!-- Section 3: Special Video Section (Formerly Story Arc) -->
+      <section class="my-16 md:my-24 max-w-4xl mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-anime text-center mb-12" data-aos="fade-up">A Special Video For You</h2>
+        
+        <div class="video-wrapper" data-aos="zoom-in">
+          <iframe 
+            src="https://player.vimeo.com/video/1181997199?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
+            frameborder="0" 
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write" 
+            style="position:absolute;top:0;left:0;width:100%;height:100%;" 
+            title="Bonaaa Birthday Video">
+          </iframe>
+        </div>
+        
+        <p class="mt-6 text-center text-lg text-gray-700 italic" data-aos="fade-up">
+          A collection of moments that define our journey together.
+        </p>
+      </section>
+
+      <!-- Section 4: Hall of Fame -->
+      <section class="my-16 md:my-24">
+        <h2 class="text-4xl md:text-5xl font-anime text-center mb-12">Hall of Fame</h2>
+        <div id="hall-of-fame-scroller" class="flex overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide p-4 gap-6">
+          <div class="snap-center flex-shrink-0 w-72 bg-white p-4 rounded-2xl shadow-lg text-center">
+            <img src="rishi 1.jpeg" class="w-full h-80 object-cover rounded-xl mb-4">
+            <h3 class="text-xl font-anime text-sakura">Pure Joy</h3>
+          </div>
+          <div class="snap-center flex-shrink-0 w-72 bg-white p-4 rounded-2xl shadow-lg text-center">
+            <img src="rishi 2.jpeg" class="w-full h-80 object-cover rounded-xl mb-4">
+            <h3 class="text-xl font-anime text-sakura">Iconic</h3>
+          </div>
+          <div class="snap-center flex-shrink-0 w-72 bg-white p-4 rounded-2xl shadow-lg text-center">
+            <img src="rishi 3.jpeg" class="w-full h-80 object-cover rounded-xl mb-4">
+            <h3 class="text-xl font-anime text-sakura">The Gem</h3>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-navy text-black p-12 text-center">
+      <p class="text-lg">Enjoy your day to the fullest, Bonaaa!❤️❤️</p>
+    </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+
+<script>
+    function revealContent() {
+        const intro = document.getElementById('intro-page');
+        const main = document.getElementById('main-content');
+        
+        intro.style.transform = 'translateY(-100%)';
+        intro.style.opacity = '0';
+        
+        setTimeout(() => {
+            intro.style.display = 'none';
+            main.classList.add('active');
+            window.scrollTo(0, 0);
+            AOS.refresh();
+            initSakura();
+        }, 800);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({ duration: 1000, once: true });
+        
+        if (document.getElementById('lightgallery')) {
+            lightGallery(document.getElementById('lightgallery'), { speed: 500, download: false });
+        }
+    });
+
+    function initSakura() {
+        const canvas = document.getElementById('sakura-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        const numPetals = 40;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Petal {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.w = 10 + Math.random() * 10;
+                this.h = 8 + Math.random() * 8;
+                this.opacity = 0.4 + Math.random() * 0.5;
+                this.xSpeed = 0.5 + Math.random() * 1.5;
+                this.ySpeed = 1 + Math.random() * 1.5;
+                this.flip = Math.random();
+                this.flipSpeed = 0.02 + Math.random() * 0.03;
+            }
+            update() {
+                this.x += this.xSpeed;
+                this.y += this.ySpeed;
+                this.flip += this.flipSpeed;
+                if (this.y > canvas.height || this.x > canvas.width) this.reset();
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.bezierCurveTo(this.x + this.w, this.y - this.h, this.x + this.w, this.y + this.h, this.x, this.y);
+                ctx.fillStyle = '#FFB7C5';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < numPetals; i++) petals.push(new Petal());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+</script>
+</body>
+</html>
